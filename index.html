@@ -1,46 +1,62 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문턱, 건물에 들어서면 휴대폰이 쉬는 앱</title><meta name="description" content="정한 건물에 들어가면 고른 앱이 잠기고, 집중한 시간만큼 마을이 자라는 안드로이드 앱이에요."><link rel="icon" href="img/icon.png"><style>@font-face{font-family:Wanted;src:url(font.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-:root{--ink:#2b3058;--pen:#4a5bd0;--mark:#fff0a8;--cream:#fffbdd;--lead:#5b5f79}
-*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
-body{font:500 1.0625rem/1.75 Wanted,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+:root{--ink:#2b3058;--pen:#4a5bd0;--mark:#fff0a8;--lead:#5b5f79}
+*{box-sizing:border-box;margin:0;min-width:0}html{-webkit-text-size-adjust:100%}
+body{font:500 1rem/1.65 Wanted,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#262b52;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--pen);outline-offset:4px;border-radius:4px}
-h1,h2{letter-spacing:-.03em;line-height:1.22;font-weight:850;text-wrap:balance}h3{font-size:1.2rem;font-weight:800;letter-spacing:-.015em}
-.w{width:min(68rem,100% - 3rem);margin-inline:auto}mark{background:#ffd9cb;color:var(--ink);padding:0 .2em;border-radius:.2em}
-footer{background:var(--ink);color:#d9dcf2;padding:3rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;align-items:baseline}footer b{color:#fff;font-size:1.3rem;font-weight:850}
-
-.top{background:linear-gradient(#262b52,#343b70);color:#fff;overflow:hidden;position:relative}
-.top .w{display:grid;grid-template-columns:1.15fr 1fr;min-height:min(46rem,92vh);align-items:end;gap:2rem}
-.say{align-self:center;padding:5rem 0}.say .name{font-size:1.5rem;font-weight:850;color:var(--mark)}
-h1{font-size:clamp(2.5rem,6.2vw,4.6rem);margin:.9rem 0 1.3rem}.say p{font-size:1.2rem;color:#d9dcf2;max-width:27em}.say .so{margin-top:1.2rem}.say b{display:block;color:var(--mark);font-size:1.35rem;font-weight:800}
-.door{display:block;overflow:visible;width:100%;max-width:27rem;margin:0 auto -1px}
-section{padding:5.5rem 0}h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:1rem}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem;align-items:center}.pair p{color:var(--lead);max-width:27em}.pair p+p{margin-top:.8rem}
-.pair img{display:block;width:min(17.5rem,78vw);height:auto;border-radius:1.9rem;margin-inline:auto;box-shadow:0 0 0 .4rem #2b30581a}
-.pair.flip>:first-child{order:2}.gold{background:var(--mark)}.gold p{color:#4d4f63}
-.free{background:#eef0ff}.always ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;margin-top:1.4rem;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;letter-spacing:-.02em}
-dl{display:grid;grid-template-columns:13rem 1fr;gap:0 2.5rem;margin-top:2rem}dt,dd{padding:1.15rem 0;border-top:1px solid #dfe1ee}dt{font-weight:800}dd{margin:0;color:var(--lead)}
-.more{margin-top:2rem}.more a{font-weight:800}
-@media(max-width:46rem){.top .w,.pair{grid-template-columns:1fr}.top .w{gap:0}.say{padding:3.5rem 0 1rem}.door{max-width:17rem}.pair.flip>:first-child{order:0}section{padding:3.8rem 0}dl{grid-template-columns:1fr}dd{border:0;padding-top:0}dt{padding-bottom:.2rem}}.sub{color:var(--lead);max-width:34em}.pair img.wide{width:100%;max-width:30rem;border-radius:1.2rem;box-shadow:none}
-.free .pair p{color:#4d4f63}</style></head><body>
-<header class="top"><div class="w"><div class="say"><div class="name">문턱</div><h1>공부하러 가서<br>휴대폰만 보다<br>온 적 없으세요?</h1><p>의지가 약해서가 아니에요. 공부하다 울린 알림 하나를 확인하려다, 블랙홀처럼 빨려 들어간 거예요.</p><p class="so"><b>그래서 문턱을 만들었어요.</b> 도서관에 들어가면 내가 고른 앱이 저절로 잠겨요. 알림도 함께 멈추니, 빨려 들어갈 틈이 없어요.</p></div>
-<svg class="door" viewBox="0 0 400 520" role="img" aria-label="살짝 열린 문에서 노란 빛이 쏟아져 나오는 그림"><defs><linearGradient id="g" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fffbdd"/><stop offset=".5" stop-color="#fff0a8"/><stop offset="1" stop-color="#ffdf9e"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".75"/><stop offset="1" stop-color="#fff0a8"/></linearGradient><radialGradient id="h"><stop offset="0" stop-color="#ffeaa0" stop-opacity=".4"/><stop offset="1" stop-color="#ffeaa0" stop-opacity="0"/></radialGradient></defs><ellipse cx="220" cy="230" rx="190" ry="225" fill="url(#h)"/><path d="M140 380h150l110 140H60z" fill="url(#f)"/><path d="M140 60h150v320H140z" fill="url(#g)"/><path d="M140 60 84 28v404l56-52z" fill="#4a5bd0"/><path d="M84 28l-7 3v404l7-3z" fill="#6f7de0"/><circle cx="93" cy="232" r="5" fill="#fff0a8"/></svg></div></header>
-<main>
-<section class="gold"><div class="w pair"><div><h2>건물에 들어가면 잠기고,<br>나오면 풀려요</h2><p>지도에서 건물을 한 번만 골라 두세요. 그다음부터는 켜고 끌 필요도, 매번 굳게 결심할 필요도 없어요.</p><p>근처가 아니라 그 건물 안에서만 잠겨요. 앞길을 지나갈 때는 평소처럼 쓸 수 있어요.</p></div><img src="img/pick.webp" width="540" height="1170" alt="지도에서 건물 모양을 골라 잠글 범위를 정하는 화면" loading="lazy"></div></section>
-<section><div class="w"><h2>잠그는 건 문턱이,<br>정하는 건 내가 해요</h2><p class="sub">휴대폰을 통째로 막지 않아요. 집중을 방해하는 것만 골라서 멈출 수 있어요.</p><dl>
-<dt>어디에서</dt><dd>도서관, 독서실, 회사처럼 내가 집중하고 싶은 건물에서만 잠가요.</dd>
-<dt>무엇을</dt><dd>장소마다 잠글 앱을 다르게 고를 수 있어요. 고른 앱은 알림도 오지 않아요.</dd>
-<dt>언제</dt><dd>잠그는 요일과 시간도 내가 정해요.</dd>
-<dt>급할 때</dt><dd>꼭 필요한 앱은 잠깐 열 수 있어요.</dd></dl></div></section>
-<section class="free"><div class="w pair flip"><div><h2>집중한 시간이 모여<br>마을이 돼요</h2><p>집중한 건물이 내 마을에 지어지고, 1시간마다 창문이 하나씩 켜져요. 창문이 모두 켜지면 다음 층이 올라가요.</p><p>밤에는 불이 켜지고 겨울에는 눈이 내려요. 오늘 참은 시간이 사라지지 않고 눈에 보이게 남아요.</p></div><img src="img/town.webp" width="540" height="1170" alt="집중한 시간만큼 건물이 자란 마을 화면" loading="lazy"></div></section>
-<section><div class="w pair"><div><h2>친구와 함께 키우면<br>더 재미있어요</h2><p>버스표를 보내 친구를 내 마을에 초대하고, 친구가 키운 마을에도 놀러 갈 수 있어요.</p></div><img class="wide" src="img/ticket.png" alt="친구를 마을로 초대하는 버스표" loading="lazy"></div></section>
-<section class="gold"><div class="w pair flip"><div><h2>어디에서 집중이 잘 되는지<br>색으로 알 수 있어요</h2><p>장소마다 다른 색으로 하루, 한 주, 한 달을 보여 줘요. 어느 시간과 요일에 가장 깊이 집중하는지도 한눈에 보여요.</p></div><img src="img/record.webp" width="540" height="1170" alt="장소마다 다른 색으로 하루의 집중 시간을 보여 주는 화면" loading="lazy"></div></section>
-<section><div class="w always"><h2>꼭 필요한 건 늘 열려 있어요</h2><p>이 기능들은 잠기지 않아요.</p><ul><li>전화</li><li>긴급 전화</li><li>연락처</li><li>문자</li><li>시계</li><li>설정</li></ul></div></section>
-<section><div class="w"><h2>어떤 정보를 왜 쓰나요</h2><p>회원 가입 없이 쓸 수 있고, 광고가 없어요.</p><dl>
+h1,h2{letter-spacing:-.03em;line-height:1.2;font-weight:850}h1{font-size:clamp(2rem,min(9.6vw,6vh),4.2rem);margin:.5rem 0 .8rem}h2{font-size:clamp(1.6rem,min(7.4vw,5vh),2.8rem);margin-bottom:.6rem}
+.w,.in{width:min(66rem,100% - 3rem);margin-inline:auto}
+.night{background:linear-gradient(#262b52,#343b70);color:#fff}.gold{background:var(--mark)}.white{background:#fff}.mist{background:#eef0ff}
+.s p{color:var(--lead);max-width:27em}.s.night p{color:#d9dcf2}.s.gold p{color:#4d4f63}.s p+p{margin-top:.7rem}.s b{display:block;color:var(--mark);font-size:1.15rem;font-weight:800}.name{font-weight:850;font-size:1.3rem;color:var(--mark)}
+/* 넘기는 기능이 없을 때(글자를 크게 했거나, 화면이 낮거나, 움직임을 줄였을 때)는 그냥 이어서 읽는다 */
+.in{display:flex;flex-direction:column;gap:1.6rem;padding-block:3.6rem}.night:first-child .in{padding-bottom:0}
+.pic img{display:block;height:min(36rem,150vw);width:auto;margin-inline:auto;border-radius:1.6rem;box-shadow:0 0 0 .35rem #2b30581a}.door{display:block;height:min(26rem,100vw);margin-inline:auto;overflow:visible}
+.ticket{width:min(30rem,100%);height:auto;border-radius:1.1rem;display:block}
+.s dl{display:grid;grid-template-columns:5.5rem 1fr;max-width:40rem}.s dt,.s dd{padding:clamp(.55rem,1.8vh,1.1rem) 0;border-top:1px solid #dfe1ee}dt{font-weight:800}dd{color:var(--lead)}
+.s ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;font-size:clamp(1.4rem,3vw,2rem);font-weight:800}
+.info{background:#fff;padding:4rem 0}.info dl{display:grid;grid-template-columns:13rem 1fr;gap:0 2.5rem;margin-top:1.6rem}.info dt,.info dd{padding:1rem 0;border-top:1px solid #dfe1ee}.more{margin-top:1.6rem}.more a{font-weight:800}
+footer{background:var(--ink);color:#d9dcf2;padding:2.5rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;align-items:baseline}footer b{color:#fff;font-size:1.3rem;font-weight:850}
+@media(max-width:46rem){.info dl{grid-template-columns:1fr}.info dd{border:0;padding-top:0}.info dt{padding-bottom:.2rem}}
+#dots{display:none}
+/* 한 장씩 넘기기: 장은 뒤에 고정해 두고, 위에 놓인 빈 칸을 넘기면 다음 장이 앞 장을 덮는다 */
+.deck,.deck body{height:100%;overflow:hidden}
+.deck #stage{position:fixed;inset:0;overflow:hidden}.deck .s{position:absolute;inset:0;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.deck #page{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;outline:0}.deck #page>i{display:block;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.deck .end{scroll-snap-align:start;border-radius:1.8rem 1.8rem 0 0;overflow:hidden;position:relative;min-height:100%;background:var(--ink)}.deck .end.up{box-shadow:0 -1rem 3rem rgba(20,24,56,.35)}.deck footer{scroll-snap-align:end}
+.deck .in{height:100%;gap:clamp(1rem,3vh,1.8rem);padding-block:clamp(1.5rem,6vh,3.4rem) clamp(1.1rem,3.4vh,2.2rem)}.deck .one{justify-content:center}
+.deck .pic{flex:1;min-height:0;display:grid;place-items:center}.deck .pic img{height:auto;width:auto;max-width:100%;max-height:100%;min-height:0}.deck .pic{position:relative}.deck .pic img{position:absolute;top:0;left:50%;translate:-50% 0;height:100%;max-height:40rem}
+.deck .hero{padding-bottom:0}.deck .door{position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;max-width:100%;max-height:34rem}
+.deck #dots{position:fixed;right:.4rem;top:50%;translate:0 -50%;display:grid;gap:.45rem;pointer-events:none}#dots i{width:.42rem;height:.42rem;border-radius:1rem;background:#8d93bd}#dots i.on{height:1.3rem;background:var(--pen)}#dots.dark i.on{background:var(--mark)}#dots.off{opacity:0}
+@media(min-width:46rem){.two{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem}.deck .two .pic{height:100%}.deck .two .pic img{top:50%;translate:-50% -50%}.deck #dots{right:1.2rem}}
+</style></head><body>
+<main id="stage">
+<section class="s night"><div class="in two hero"><div><div class="name">문턱</div><h1>공부하러 가서<br>휴대폰만 보다<br>온 적 없으세요?</h1><p>의지가 약해서가 아니에요. 공부하다 울린 알림 하나를 확인하려다, 블랙홀처럼 빨려 들어간 거예요.</p><p><b>그래서 문턱을 만들었어요.</b> 도서관에 들어가면 고른 앱이 잠기고, 알림도 함께 멈춰요.</p></div><div class="pic"><svg class="door" viewBox="0 0 400 520" role="img" aria-label="살짝 열린 문에서 노란 빛이 쏟아져 나오는 그림"><defs><linearGradient id="g" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fffbdd"/><stop offset=".5" stop-color="#fff0a8"/><stop offset="1" stop-color="#ffdf9e"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".75"/><stop offset="1" stop-color="#fff0a8"/></linearGradient><radialGradient id="h"><stop offset="0" stop-color="#ffeaa0" stop-opacity=".4"/><stop offset="1" stop-color="#ffeaa0" stop-opacity="0"/></radialGradient></defs><ellipse cx="220" cy="230" rx="190" ry="225" fill="url(#h)"/><path d="M140 380h150l110 140H60z" fill="url(#f)"/><path d="M140 60h150v320H140z" fill="url(#g)"/><path d="M140 60 84 28v404l56-52z" fill="#4a5bd0"/><path d="M84 28l-7 3v404l7-3z" fill="#6f7de0"/><circle cx="93" cy="232" r="5" fill="#fff0a8"/></svg></div></div></section>
+<section class="s gold"><div class="in two"><div><h2>건물에 들어가면 잠기고,<br>나오면 풀려요</h2><p>지도에서 건물을 한 번만 골라 두세요. 켜고 끌 필요도, 매번 굳게 결심할 필요도 없어요.</p></div><div class="pic"><img src="img/pick.webp" width="540" height="1170" alt="지도에서 건물 모양을 골라 잠글 범위를 정하는 화면"></div></div></section>
+<section class="s white"><div class="in one"><div><h2>잠그는 건 문턱이,<br>정하는 건 내가 해요</h2><p>휴대폰을 통째로 막지 않아요. 집중을 방해하는 것만 골라서 멈출 수 있어요.</p></div><dl><dt>어디에서</dt><dd>내가 집중하고 싶은 건물에서만 잠가요.</dd><dt>무엇을</dt><dd>고른 앱만 잠그고, 그 앱의 알림도 막아요.</dd><dt>언제</dt><dd>잠그는 요일과 시간도 내가 정해요.</dd><dt>급할 때</dt><dd>꼭 필요한 앱은 잠깐 열 수 있어요.</dd></dl></div></section>
+<section class="s mist"><div class="in two"><div><h2>집중한 시간이 모여<br>마을이 돼요</h2><p>1시간마다 창문이 하나씩 켜지고, 창문이 모두 켜지면 다음 층이 올라가요.</p></div><div class="pic"><img src="img/town.webp" width="540" height="1170" alt="집중한 시간만큼 건물이 자란 마을 화면"></div></div></section>
+<section class="s night"><div class="in one"><div><h2>친구와 함께 키우면<br>더 재미있어요</h2><p>버스표를 보내 친구를 내 마을에 초대하고, 친구가 키운 마을에도 놀러 갈 수 있어요.</p></div><img class="ticket" src="img/ticket.webp" width="900" height="472" alt="친구를 마을로 초대하는 버스표"></div></section>
+<section class="s gold"><div class="in two"><div><h2>어디에서 집중이 잘 되는지<br>색으로 알 수 있어요</h2><p>어느 시간과 요일에 가장 깊이 집중하는지도 한눈에 보여요.</p></div><div class="pic"><img src="img/record.webp" width="540" height="1170" alt="장소마다 다른 색으로 하루의 집중 시간을 보여 주는 화면"></div></div></section>
+<section class="s mist"><div class="in one"><div><h2>꼭 필요한 건<br>늘 열려 있어요</h2><p>이 기능들은 잠기지 않아요. 광고도 없어요.</p></div><ul><li>전화</li><li>긴급 전화</li><li>연락처</li><li>문자</li><li>시계</li><li>설정</li></ul></div></section>
+</main>
+<div id="page"><div class="end"><section class="info"><div class="w"><h2>어떤 정보를 왜 쓰나요</h2><p>회원 가입 없이 쓸 수 있고, 광고가 없어요.</p><dl>
 <dt>위치</dt><dd>정한 건물에 들어왔는지 확인해요. 앱을 닫았거나 쓰지 않을 때도 확인해요. 건물의 지도 위치는 문턱 서버에 보내지 않아요.</dd>
 <dt>앱 사용 정보</dt><dd>잠긴 앱이 열렸는지 확인하고, 내 사용 시간을 보여 줘요. 서버에 보내지 않아요.</dd>
 <dt>알림</dt><dd>잠긴 앱의 알림을 막고 몇 개였는지만 세요. 내용은 읽거나 저장하지 않아요.</dd>
 <dt>와이파이 이름</dt><dd>건물 안에 있는지 더 정확히 확인해요. 서버에 보내지 않아요.</dd>
 <dt>구글 계정으로 로그인 (선택)</dt><dd>이메일, 이름, 프로필 사진 주소와 회원 번호를 받아 같은 사람인지 알아보는 데만 써요. 로그인하면 집중 기록과 마을을 서버에 저장해, 새 휴대폰에서도 이어 쓸 수 있어요. 앱 설정에서 계정을 삭제하면 서버의 기록이 바로 지워져요.</dd></dl>
-<p class="more"><a href="privacy.html">개인정보 처리방침 전체 보기</a></p></div></section></main>
-<footer><div class="w"><b>문턱</b><a href="privacy.html">개인정보 처리방침</a><span>만든 사람 박태규</span><span>문의 <a href="mailto:taegyu777@gmail.com">taegyu777@gmail.com</a></span></div></footer>
-</body></html>
+<p class="more"><a href="privacy.html">개인정보 처리방침 전체 보기</a></p></div></section><footer><div class="w"><b>문턱</b><a href="privacy.html">개인정보 처리방침</a><span>만든 사람 박태규</span><span>문의 <a href="mailto:taegyu777@gmail.com">taegyu777@gmail.com</a></span></div></footer></div></div><div id="dots" aria-hidden="true"></div>
+<script>{
+const root=document.documentElement,S=[...document.querySelectorAll('.s')],page=document.getElementById('page'),dots=document.getElementById('dots'),N=S.length;
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),gaps=[...Array(N)].map(()=>document.createElement('i'));
+dots.innerHTML='<i></i>'.repeat(N);let on=false,at=0;
+const draw=()=>{ if(!on)return; const h=page.clientHeight;let t=page.scrollTop/h;if(Math.abs(t-Math.round(t))<.006)t=Math.round(t);
+ S.forEach((e,i)=>{const d=i-t,k=Math.max(d,-1),r=1.8*Math.min(1,Math.abs(d)*6);e.style.cssText=`z-index:${i};visibility:${Math.abs(d)<.995?'visible':'hidden'};`+(d>0?`transform:translateY(${d*100}%);border-radius:${r}rem ${r}rem 0 0;box-shadow:0 -1rem 3rem rgba(20,24,56,.35)`:d<0?`transform:scale(${1+k*.1});border-radius:${r}rem;filter:brightness(${1+k*.45})`:'')});
+ const n=Math.min(N-1,Math.round(t));[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===n));dots.classList.toggle('dark',S[n].classList.contains('night'));dots.classList.toggle('off',t>N-.6);page.lastElementChild.classList.toggle('up',t>N-1)};
+const fit=()=>{ // 한 장에 다 들어갈 때만 넘기기로 보여 준다
+ on=!calm.matches;root.classList.toggle('deck',on);S.forEach(e=>e.style.cssText='');
+ if(on&&S.some(e=>{const b=e.firstElementChild,p=e.querySelector('.pic');return b.scrollHeight>b.clientHeight+1||p&&p.clientHeight<150})){on=false;root.classList.remove('deck')}
+ if(on){if(!gaps[0].isConnected)page.prepend(...gaps);page.tabIndex=0;page.scrollTop=at*page.clientHeight;draw()}else{gaps.forEach(e=>e.remove());page.removeAttribute('tabindex')}};
+page.addEventListener('scroll',()=>requestAnimationFrame(()=>{draw();if(on)clearTimeout(page.t),page.t=setTimeout(()=>{at=page.scrollTop/page.clientHeight;if(at<N)at=Math.round(at)},160)}),{passive:true});
+addEventListener('keydown',(e)=>{const k={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];if(!on||!k||e.target.closest('a')&&e.key===' '||page.scrollTop>(N-.5)*page.clientHeight)return;e.preventDefault();page.scrollBy({top:k*page.clientHeight,behavior:'smooth'})});
+addEventListener('resize',fit);calm.addEventListener('change',fit);document.fonts.ready.then(fit);fit();
+}</script></body></html>
