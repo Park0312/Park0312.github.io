@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.placelock.app",
+   "sha256_cert_fingerprints": [
+    "26:19:95:81:EA:6F:56:B4:EF:CF:BF:CF:3E:A8:72:C4:69:A0:4A:86:56:AB:3C:6B:D0:55:C8:83:7D:91:DA:F1"
+   ]
+  }
+ }
+]

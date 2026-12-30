@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문턱, 건물에 들어서면 휴대폰이 쉬는 앱</title><meta name="description" content="정한 건물에 들어가면 고른 앱이 잠기고, 집중한 시간만큼 마을이 자라는 안드로이드 앱이에요."><link rel="icon" href="img/icon.png"><style>@font-face{font-family:Wanted;src:url(font.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--ink:#2b3058;--pen:#4a5bd0;--mark:#fff0a8;--cream:#fffbdd;--lead:#5b5f79}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font:500 1.0625rem/1.75 Wanted,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--pen);outline-offset:4px;border-radius:4px}
+h1,h2{letter-spacing:-.03em;line-height:1.22;font-weight:850;text-wrap:balance}h3{font-size:1.2rem;font-weight:800;letter-spacing:-.015em}
+.w{width:min(68rem,100% - 3rem);margin-inline:auto}mark{background:#ffd9cb;color:var(--ink);padding:0 .2em;border-radius:.2em}
+footer{background:var(--ink);color:#d9dcf2;padding:3rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;align-items:baseline}footer b{color:#fff;font-size:1.3rem;font-weight:850}
+
+.top{background:linear-gradient(#262b52,#343b70);color:#fff;overflow:hidden;position:relative}
+.top .w{display:grid;grid-template-columns:1.15fr 1fr;min-height:min(46rem,92vh);align-items:end;gap:2rem}
+.say{align-self:center;padding:5rem 0}.say .name{font-size:1.5rem;font-weight:850;color:var(--mark)}
+h1{font-size:clamp(2.5rem,6.2vw,4.6rem);margin:.9rem 0 1.3rem}.say p{font-size:1.2rem;color:#d9dcf2;max-width:27em}
+.door{display:block;overflow:visible;width:100%;max-width:27rem;margin:0 auto -1px}
+section{padding:5.5rem 0}h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:1rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem;align-items:center}.pair p{color:var(--lead);max-width:27em}.pair p+p{margin-top:.8rem}
+.pair img{display:block;width:min(17.5rem,78vw);height:auto;border-radius:1.9rem;margin-inline:auto;box-shadow:0 0 0 .4rem #2b30581a}
+.pair.flip>:first-child{order:2}.gold{background:var(--mark)}.gold p{color:#4d4f63}
+.free{background:#eef0ff}.free ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;margin-top:1.4rem;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;letter-spacing:-.02em}
+dl{display:grid;grid-template-columns:13rem 1fr;gap:0 2.5rem;margin-top:2rem}dt,dd{padding:1.15rem 0;border-top:1px solid #dfe1ee}dt{font-weight:800}dd{margin:0;color:var(--lead)}
+.more{margin-top:2rem}.more a{font-weight:800}
+@media(max-width:46rem){.top .w,.pair{grid-template-columns:1fr}.top .w{gap:0}.say{padding:3.5rem 0 1rem}.door{max-width:17rem}.pair.flip>:first-child{order:0}section{padding:3.8rem 0}dl{grid-template-columns:1fr}dd{border:0;padding-top:0}dt{padding-bottom:.2rem}}</style></head><body>
+<header class="top"><div class="w"><div class="say"><div class="name">문턱</div><h1>문을 들어서면,<br>휴대폰은 쉬어요</h1><p>도서관이나 독서실처럼 정해 둔 건물에 들어가면 고른 앱이 저절로 잠기고, 나오면 저절로 풀려요. 집중한 시간만큼 내 마을에 창문이 하나씩 켜져요.</p></div>
+<svg class="door" viewBox="0 0 400 520" role="img" aria-label="살짝 열린 문에서 노란 빛이 쏟아져 나오는 그림"><defs><linearGradient id="g" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fffbdd"/><stop offset=".5" stop-color="#fff0a8"/><stop offset="1" stop-color="#ffdf9e"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".75"/><stop offset="1" stop-color="#fff0a8"/></linearGradient><radialGradient id="h"><stop offset="0" stop-color="#ffeaa0" stop-opacity=".4"/><stop offset="1" stop-color="#ffeaa0" stop-opacity="0"/></radialGradient></defs><ellipse cx="220" cy="230" rx="190" ry="225" fill="url(#h)"/><path d="M140 380h150l110 140H60z" fill="url(#f)"/><path d="M140 60h150v320H140z" fill="url(#g)"/><path d="M140 60 84 28v404l56-52z" fill="#4a5bd0"/><path d="M84 28l-7 3v404l7-3z" fill="#6f7de0"/><circle cx="93" cy="232" r="5" fill="#fff0a8"/></svg></div></header>
+<main>
+<section class="gold"><div class="w pair"><div><h2>근처가 아니라,<br>그 건물 안에서만</h2><p>지도에서 건물을 누르면 건물 모양 그대로 범위가 정해져요. 앞길을 지나갈 때는 그대로 쓰고, 안으로 들어갔을 때 잠겨요.</p><p>지도에 없는 건물은 손가락으로 직접 그릴 수 있고, 요일과 시간을 정해 두면 그때만 잠글 수 있어요.</p></div><img src="img/pick.webp" width="540" height="1170" alt="지도에서 건물 모양을 골라 잠글 범위를 정하는 화면" loading="lazy"></div></section>
+<section><div class="w pair flip"><div><h2>1시간에 창문 하나씩,<br>마을이 자라요</h2><p>집중한 건물이 내 마을에 지어져요. 한 층의 창문이 모두 켜지면 다음 층이 올라가고, 동네가 넓어져요.</p><p>지금 시간과 날씨도 그대로 따라와서, 밤에는 불이 켜지고 겨울에는 눈이 내려요.</p></div><img src="img/town.webp" width="540" height="1170" alt="집중한 시간만큼 건물이 자란 마을 화면" loading="lazy"></div></section>
+<section><div class="w pair"><div><h2>어디에서 집중이 잘 되는지<br>색으로 알 수 있어요</h2><p>장소마다 다른 색으로 하루, 한 주, 한 달을 보여 줘요. 기록이 쌓이면 어느 시간과 요일에 가장 깊이 집중하는지도 알 수 있어요.</p></div><img src="img/record.webp" width="540" height="1170" alt="장소마다 다른 색으로 하루의 집중 시간을 보여 주는 화면" loading="lazy"></div></section>
+<section class="free"><div class="w"><h2>꼭 필요한 건 늘 열려 있어요</h2><p>어떤 앱을 고르든 이 기능은 잠기지 않아요. 급한 일이 있으면 1분을 기다린 뒤 그 앱만 5분 동안 열 수 있어요.</p><ul><li>전화</li><li>긴급 전화</li><li>연락처</li><li>문자</li><li>시계</li><li>설정</li></ul></div></section>
+<section><div class="w"><h2>어떤 정보를 왜 쓰나요</h2><p>회원 가입 없이 쓸 수 있고, 광고가 없어요.</p><dl>
+<dt>위치</dt><dd>정한 건물에 들어왔는지 확인해요. 앱을 닫았거나 쓰지 않을 때도 확인해요. 건물의 지도 위치는 문턱 서버에 보내지 않아요.</dd>
+<dt>앱 사용 정보</dt><dd>잠긴 앱이 열렸는지 확인하고, 내 사용 시간을 보여 줘요. 서버에 보내지 않아요.</dd>
+<dt>와이파이 이름</dt><dd>건물 안에 있는지 더 정확히 확인해요. 서버에 보내지 않아요.</dd>
+<dt>구글 계정으로 로그인 (선택)</dt><dd>이메일, 이름, 프로필 사진 주소와 회원 번호를 받아 같은 사람인지 알아보는 데만 써요. 로그인하면 집중 기록과 마을을 서버에 저장해, 새 휴대폰에서도 이어 쓸 수 있어요. 앱 설정에서 계정을 삭제하면 서버의 기록이 바로 지워져요.</dd></dl>
+<p class="more"><a href="privacy.html">개인정보 처리방침 전체 보기</a></p></div></section></main>
+<footer><div class="w"><b>문턱</b><a href="privacy.html">개인정보 처리방침</a><span>만든 사람 박태규</span><span>문의 <a href="mailto:taegyu777@gmail.com">taegyu777@gmail.com</a></span></div></footer>
+</body></html>
